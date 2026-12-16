@@ -69,7 +69,7 @@ class LoginTest extends TestCase
 
         $this->actingAs($user)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
             ->component('Dashboard')
-            ->where('auth.user', ['name' => $user->name, 'email' => $user->email]));
+            ->where('auth.user', ['name' => $user->name, 'email' => $user->email, 'photo_url' => null]));
     }
 
     public function test_there_is_no_registration(): void
@@ -82,7 +82,7 @@ class LoginTest extends TestCase
         foreach (['google', 'microsoft'] as $provider) {
             $this->get("/api/auth/{$provider}")
                 ->assertRedirect('/login')
-                ->assertSessionHas('status');
+                ->assertSessionHas('info');
         }
     }
 }

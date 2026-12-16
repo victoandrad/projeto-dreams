@@ -16,3 +16,24 @@
     --color-gelo: #f4f7ff;
     --color-terra: #c8431a;
 }
+
+/* Barra de rolagem fina e discreta em todo o sistema. */
+@layer base {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--color-noite) 20%, transparent) transparent;
+    }
+}
+
+/*
+ * Campos no mesmo tamanho do restante da interface (14px). No celular ficam em 16px,
+ * porque abaixo disso o iOS dá zoom na tela ao focar o campo.
+ */
+@layer components {
+    @media (width >= 48rem) {
+        .p-inputtext,
+        .p-floatlabel {
+            font-size: var(--text-sm);
+        }
+    }
+}

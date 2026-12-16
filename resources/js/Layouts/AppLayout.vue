@@ -2,6 +2,7 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import Popover from 'primevue/popover';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import UserAvatar from '../Components/UserAvatar.vue';
 
 // Toda a navegação do sistema é declarada aqui: cada tela nova entra como um item.
 const sections = [
@@ -13,7 +14,6 @@ const sections = [
 
 // Ações do menu do perfil ainda sem tela: aparecem desativadas.
 const upcomingActions = [
-    { label: 'Meu perfil', icon: 'pi-user' },
     { label: 'Aparência', icon: 'pi-palette' },
 ];
 
@@ -22,14 +22,6 @@ const profileMenuOpen = ref(false);
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
-const initials = computed(() =>
-    (user.value?.name ?? '')
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0].toUpperCase())
-        .join(''),
-);
 
 const isActive = (href) => page.url === href || page.url.startsWith(`${href}/`) || page.url.startsWith(`${href}?`);
 
@@ -205,12 +197,7 @@ const toggleSection = (title) => {
                     :aria-expanded="profileMenuOpen"
                     @click="profileMenu.toggle($event)"
                 >
-                    <span
-                        class="flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-azul"
-                        :class="profileMenuOpen ? 'bg-white' : 'bg-farol'"
-                    >
-                        {{ initials }}
-                    </span>
+                    <UserAvatar :user="user" class="size-8 text-sm" :class="profileMenuOpen ? 'bg-white' : 'bg-farol'" />
                     <span v-if="!collapsed" class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold">{{ user?.name }}</span>
                         <span class="block truncate text-xs text-noite/60">{{ user?.email }}</span>
@@ -243,6 +230,16 @@ const toggleSection = (title) => {
                     </div>
 
                     <ul class="border-t border-farol py-2">
+                        <li>
+                            <Link
+                                href="/profile"
+                                class="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-gelo"
+                                @click="profileMenu.hide()"
+                            >
+                                <i class="pi pi-user" aria-hidden="true"></i>
+                                Meu perfil
+                            </Link>
+                        </li>
                         <li v-for="action in upcomingActions" :key="action.label">
                             <button type="button" disabled class="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-sm text-noite/40">
                                 <i class="pi" :class="action.icon" aria-hidden="true"></i>

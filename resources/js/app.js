@@ -3,8 +3,10 @@ import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import 'primeicons/primeicons.css';
 import PrimeVue from 'primevue/config';
+import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
 import { createApp, h } from 'vue';
+import ToastHost from './Components/ToastHost.vue';
 
 const theme = definePreset(Aura, {
     semantic: {
@@ -22,7 +24,7 @@ const theme = definePreset(Aura, {
 createInertiaApp({
     resolve: (name) => import.meta.glob('./Pages/**/*.vue', { eager: true })[`./Pages/${name}.vue`],
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
+        createApp({ render: () => [h(App, props), h(ToastHost, { initialFlash: props.initialPage.props.flash })] })
             .use(plugin)
             .use(PrimeVue, {
                 theme: {
@@ -33,6 +35,7 @@ createInertiaApp({
                     },
                 },
             })
+            .use(ToastService)
             .directive('tooltip', Tooltip)
             .mount(el);
     },

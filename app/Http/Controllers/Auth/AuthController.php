@@ -26,7 +26,7 @@ class AuthController extends Controller
 
     public function showLogin(): Response
     {
-        return Inertia::render('Auth/Login', ['status' => session('status')]);
+        return Inertia::render('Auth/Login');
     }
 
     public function login(LoginRequest $request): RedirectResponse
@@ -51,12 +51,12 @@ class AuthController extends Controller
     public function redirectToProvider(string $provider): RedirectResponse
     {
         return to_route('login')
-            ->with('status', 'O login com '.ucfirst($provider).' ainda não está disponível.');
+            ->with('info', 'O login com '.ucfirst($provider).' ainda não está disponível.');
     }
 
     public function showForgotPassword(): Response
     {
-        return Inertia::render('Auth/ForgotPassword', ['status' => session('status')]);
+        return Inertia::render('Auth/ForgotPassword');
     }
 
     public function sendResetLink(Request $request): RedirectResponse
@@ -66,7 +66,7 @@ class AuthController extends Controller
         Password::sendResetLink($request->only('email'));
 
         // A resposta é sempre a mesma, para não revelar quais e-mails têm conta.
-        return back()->with('status', 'Se o e-mail estiver cadastrado, você receberá o link em instantes.');
+        return back()->with('info', 'Se o e-mail estiver cadastrado, você receberá o link em instantes.');
     }
 
     public function showResetPassword(Request $request, string $token): Response
@@ -101,6 +101,6 @@ class AuthController extends Controller
             ]);
         }
 
-        return to_route('login')->with('status', 'Senha alterada. Entre com a nova senha.');
+        return to_route('login')->with('success', 'Senha alterada. Entre com a nova senha.');
     }
 }

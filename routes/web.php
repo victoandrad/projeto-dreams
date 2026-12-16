@@ -3,6 +3,7 @@
 // Rotas que entregam páginas. Ações ficam em api.php.
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -15,3 +16,4 @@ Route::controller(AuthController::class)->middleware('guest')->group(function ()
 });
 
 Route::get('dashboard', fn () => Inertia::render('Dashboard'))->middleware('auth')->name('dashboard');
+Route::get('profile', [UserController::class, 'showProfile'])->middleware('auth')->name('profile');

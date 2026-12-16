@@ -4,10 +4,6 @@ import Checkbox from 'primevue/checkbox';
 import FloatLabel from 'primevue/floatlabel';
 import InputText from 'primevue/inputtext';
 
-defineProps({
-    status: { type: String, default: null },
-});
-
 const form = useForm({
     email: '',
     password: '',
@@ -24,7 +20,6 @@ const submit = () => form.post('/api/login', { onFinish: () => form.reset('passw
         <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-lg">
             <h1 class="mb-6 font-display text-2xl font-bold">Entrar</h1>
 
-            <p v-if="status" role="status" class="mb-4 rounded-lg bg-farol p-3 text-sm">{{ status }}</p>
 
             <form class="space-y-4" @submit.prevent="submit">
                 <div>

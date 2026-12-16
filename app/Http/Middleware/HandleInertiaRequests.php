@@ -38,7 +38,13 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             // Somente o necessário: estes dados ficam visíveis no navegador.
-            'auth' => ['user' => fn () => $request->user()?->only('name', 'email')],
+            // Avisos exibidos no Toast: ->with('success'|'info'|'warning'|'danger', 'mensagem').
+            'flash' => fn () => $request->session()->only(['success', 'info', 'warning', 'danger']),
+            'auth' => [
+                'user' => fn () => ($user = $request->user())
+                    ? [...$user->only('name', 'email'), 'photo_url' => $user->photoUrl()]
+                    : null,
+            ],
         ];
     }
 }

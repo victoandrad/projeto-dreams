@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import PageHeader from '../Components/PageHeader.vue';
 import AppLayout from '../Layouts/AppLayout.vue';
 
 defineOptions({ layout: AppLayout });
@@ -8,5 +9,5 @@ defineOptions({ layout: AppLayout });
 <template>
     <Head title="Dashboard" />
 
-    <h1 class="font-display text-xl font-bold">Dashboard</h1>
+    <PageHeader title="Dashboard" />
 </template>

@@ -31,7 +31,7 @@ class PasswordResetTest extends TestCase
         Notification::fake();
         $user = User::factory()->create();
 
-        $this->post('/api/forgot-password', ['email' => $user->email])->assertSessionHas('status');
+        $this->post('/api/forgot-password', ['email' => $user->email])->assertSessionHas('info');
 
         Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
             $this->assertStringContainsString('/reset-password/', $notification->toMail($user)->actionUrl);
@@ -54,7 +54,7 @@ class PasswordResetTest extends TestCase
         Notification::fake();
 
         $this->post('/api/forgot-password', ['email' => 'ninguem@example.com'])
-            ->assertSessionHas('status')
+            ->assertSessionHas('info')
             ->assertSessionHasNoErrors();
 
         Notification::assertNothingSent();
