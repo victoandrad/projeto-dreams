@@ -3,6 +3,7 @@ import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import 'primeicons/primeicons.css';
 import PrimeVue from 'primevue/config';
+import Tooltip from 'primevue/tooltip';
 import { createApp, h } from 'vue';
 
 const theme = definePreset(Aura, {
@@ -32,6 +33,7 @@ createInertiaApp({
                     },
                 },
             })
+            .directive('tooltip', Tooltip)
             .mount(el);
     },
 });

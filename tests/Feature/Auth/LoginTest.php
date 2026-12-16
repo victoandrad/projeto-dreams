@@ -63,6 +63,15 @@ class LoginTest extends TestCase
         $this->get('/dashboard')->assertRedirect('/login');
     }
 
+    public function test_dashboard_shares_only_name_and_email_of_the_user(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->component('Dashboard')
+            ->where('auth.user', ['name' => $user->name, 'email' => $user->email]));
+    }
+
     public function test_there_is_no_registration(): void
     {
         $this->get('/register')->assertNotFound();

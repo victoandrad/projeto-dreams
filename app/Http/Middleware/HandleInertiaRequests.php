@@ -37,7 +37,8 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            // Somente o necessário: estes dados ficam visíveis no navegador.
+            'auth' => ['user' => fn () => $request->user()?->only('name', 'email')],
         ];
     }
 }
